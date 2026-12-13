@@ -1,0 +1,77 @@
+ Computer Graphics Lab 2: Digital Differential Analyzer (DDA) Algorithm
+
+ 1. Title
+Implementation of DDA Algorithm for Drawing a Line Segment.
+
+ 2. Objective
+To implement the Digital Differential Analyzer (DDA) algorithm for drawing a line segment between two given points.
+
+ 3. Theory
+DDA (Digital Differential Analyzer) is an incremental scan conversion algorithm used to draw a straight line between two points on a computer screen.
+
+It calculates intermediate points using the slope of the line and plots them using the `putpixel()` function. The number of steps is determined by the maximum difference between the x and y coordinates.
+
+  4. Source Code
+
+#include<stdio.h>
+#include<graphics.h>
+#include<math.h>
+
+float round(float a);
+
+void main()
+{
+    int gd=DETECT, gm;
+    int x1,y1,x2,y2,steps,k;
+    float xincr,yincr,x,y,dx,dy;
+
+    printf("Enter x1,y1: ");
+    scanf("%d%d",&x1,&y1);
+
+    printf("Enter x2,y2: ");
+    scanf("%d%d",&x2,&y2);
+
+    initgraph(&gd,&gm,"c:\\turboc3\\BGI");
+
+    dx=x2-x1;
+    dy=y2-y1;
+
+    if(abs(dx)>abs(dy))
+        steps=abs(dx);
+    else
+        steps=abs(dy);
+
+    xincr=dx/steps;
+    yincr=dy/steps;
+
+    x=x1;
+    y=y1;
+
+    for(k=1;k<=steps;k++
+    {
+        delay(100);
+        x+=xincr;
+        y+=yincr;
+        putpixel(round(x),round(y),WHITE);
+    }
+
+    outtextxy(200,20,"DDA");
+    outtextxy(x1+5,y1-5,"(x1,y1)");
+    outtextxy(x2+5,y2+5,"(x2,y2)");
+
+    getch();
+    closegraph();
+}
+
+float round(float a)
+{
+    int b=a+0.5;
+    return b;
+}
+
+ 5. Output
+The graphics screen displays a straight line connecting the two given endpoints using the DDA algorithm.
+
+
+ 6. Conclusion
+The DDA algorithm was successfully implemented to draw a straight line between two given points using the `putpixel()` function.
